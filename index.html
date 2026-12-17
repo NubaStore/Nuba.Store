@@ -87,6 +87,7 @@ const D=[
 [O,"Iluminarte Masala","iluminarte","Sándalo y salvia (limpieza energética)|Atrae fortuna (riqueza)|Ámbar misterioso (conexión)|Susurros de jazmín (placer)|Sandal wood (claridad mental)|Rosa real (amor)|Vainillas dulces (dulzura)|Sándalo negro (iluminación)",,"Iluminarte"],
 [O,"Duendes Alquimistas · Nuevo","duendes","Tulasi sagrada (placer)|Real incienso (abundancia)|Super sándalo (pasión)|Super palo santo (relajación)|Salvia blanca (disfrute)|Lavanda (antiestrés)|Real champa (bondad)|Vainillas (positividad)|Copal blanco (purificación)|Musk black (limpieza)",,"Duendes"],
 [O,"Ratnamala","ratnamala","",,"Sital"]];
+const P={"zodiaco": 3500, "egipcio": 3000, "angeles": 3000, "marsella": 3000, "oraculo": 3800, "cosmos": 3000, "ritual": 3000, "sagrado": 2600, "elementos": 2300, "chakras": 3000, "yagra": 3000, "patagonia": 3000, "botanico": 2500, "hierbas": 3000, "artesano": 1800, "doble": 2300, "palocomb": 2000, "corto": 1300, "herbal": 6500, "amor": 13000, "limpieza": 10000, "pack": 5000, "tibetanos": 3600, "tibpremium": 4200, "momentos": 2000, "emociones": 2000, "elixir": 3100, "crystal": 3000, "satya": 1500, "tao": 3500, "himalaya": 3500, "natural": 2800, "iluminarte": 1200, "duendes": 1600, "ratnamala": 2700};const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const $=i=>document.getElementById(i);
@@ -95,7 +96,7 @@ const cards=D.map(([g,n,img,list,label,brand])=>{
   const a=el("article"),p=el("div","ph"),im=el("img");
   im.src=IMG[img+".jpg"];p.style.setProperty("--img",`url("${new URL(im.getAttribute("src"),document.baseURI)}")`);im.alt=n;im.loading="lazy";p.append(im);
   const b=brand||(g===K?(img==="pack"?A:S):g);
-  a.append(p,el("p","brand",b),el("h2","",n),el("p","price","Consultar precio"));
+  a.append(p,el("p","brand",b),el("h2","",n),el("p","price",P[img]?"$"+fmt(P[img]):"Consultar precio"));
   const items=list?list.split("|"):[],lis=[];let d=null;
   if(items.length){d=el("details");d.append(el("summary","",label||`Ver ${items.length} aromas`));const u=el("ul");items.forEach(t=>{const li=el("li","",t);u.append(li);lis.push(li)});d.append(u);a.append(d)}
   $("grid").append(a);return{a,g,d,lis,t:norm(n+" "+b)}});
